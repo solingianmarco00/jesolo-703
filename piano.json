@@ -1,8 +1,10 @@
-{"aggiornato":"2026-12-22","ora":"11:58","test":[
+{"aggiornato":"2026-12-22","ora":"12:03","stime":{"data":"2026-12-22","oggi":{"s":40,"b":171,"r":128,"t":9},"fine":{"s":37,"b":166,"r":118,"t":9},"nota":"Stima prudente da nuoto di novembre, FTP 230 W e mezza di ottobre, tenendo conto dello stop."},
+"test":[
 {"data":"2026-10-18","tipo":"corsa","nome":"Mezza di Roma","valore":"1:47","nota":"179 battiti medi"},
 {"data":"2026-10-29","tipo":"bici","nome":"Ramp test","valore":"230 W","nota":"300 W nell'ultimo minuto"},
 {"data":"2026-11-23","tipo":"nuoto","nome":"3 × 300 m","valore":"1:55 /100 m","nota":""}
 ],"diario":[
+{"data":"2026-12-22","testo":"Aggiunte le stime di gara: oggi circa 5 h 48, obiettivo a fine percorso 5 h 30."},
 {"data":"2026-12-22","testo":"Nuova webapp. Ora anche corsa, nuoto e palestra hanno tutti gli step."},
 {"data":"2026-12-22","testo":"Ogni step in bici ora ha i suoi watt esatti, calcolati su una FTP di 230 W."},
 {"data":"2026-12-22","testo":"Piano creato dai dati Strava. Obiettivo base 5:30, sfida 5:17."}
