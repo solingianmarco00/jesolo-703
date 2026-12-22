@@ -1,0 +1,16 @@
+{
+ "name": "Piano Jesolo 70.3",
+ "short_name": "Jesolo 70.3",
+ "lang": "it",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#dcebfa",
+ "theme_color": "#dcebfa",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
