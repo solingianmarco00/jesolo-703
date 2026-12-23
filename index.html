@@ -35,11 +35,10 @@ nav button{flex:1 1 0;padding:0 2px;height:46px;border-radius:25px;display:flex;
 .done{margin-top:10px;display:flex;gap:10px;font-size:15px}.done b{flex:none}
 .pill{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);font-size:15px;font-weight:600;flex:none;color:inherit;text-decoration:none}.pill.on{background:light-dark(#1a1a1a,#efefef);color:light-dark(#fff,#1a1a1a);border:0;width:100%}.stp{display:grid;gap:12px;counter-reset:s;margin:12px 0 18px}.stp li{counter-increment:s;padding-left:30px;position:relative}.stp li::before{content:counter(s);position:absolute;left:0;font-weight:700;color:var(--coral)}
 /* step di bici e corsa */
-.sg h3{font-size:14px;font-weight:600;color:var(--mut);margin:18px 0 2px}.sg h3:first-child{margin-top:0}
-.s1{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:10px 0}.s1+.s1{border-top:1px solid var(--line)}.s1 b{font-size:20px;letter-spacing:-.01em;line-height:1.25}.s1 small{grid-column:1;display:block;font-size:14px;color:var(--mut)}.s1 .v{grid-area:1/2/3/3;text-align:right;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}.s1 .v i{font-style:normal;font-size:15px;font-weight:600;letter-spacing:0;margin-left:4px;color:var(--mut)}.s1 .v.lg{font-size:21px}.s1 .v.tx{font-size:17px}
-.sg.hot .v{color:inherit}.s1.k .v{color:var(--coral)}
-.rp{margin:8px 0;padding:10px 0 4px 14px;border-left:4px solid var(--coral);border-radius:3px}.rp>p{font-weight:600;font-size:15px;color:var(--coral)}.rp .s1.rc b{font-size:17px;font-weight:600}.rp .s1.rc .v{font-size:21px}.s1+.rp{margin-top:6px}.rp+.s1{border-top:1px solid var(--line)}
-.pf{display:block;width:100%;height:64px;margin-bottom:16px}.pf rect{fill:light-dark(#1a1a1a2e,#ffffff3d)}.pf .k{fill:var(--coral)}
+.sg>*{border-top:1px solid var(--line)}.sg>:first-child{border:0}
+.s1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0}.s1 b{font-size:20px;letter-spacing:-.01em}.s1 b small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--mut);margin-left:6px}.s1 .v{text-align:right;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}.s1 .v i{font-style:normal;font-size:15px;font-weight:600;letter-spacing:0;margin-left:4px;color:var(--mut)}.s1 .v.lg{font-size:21px}.s1 .v.tx{font-size:17px}.s1.k .v{color:var(--coral)}
+.rp{padding:14px 0}.rp>div{padding-left:14px;border-left:4px solid var(--coral);border-radius:3px}.rp p{font-weight:600;font-size:15px;color:var(--coral)}.rp .s1{padding:8px 0 0}.rp .rc b{font-size:17px;font-weight:600}.rp .rc .v{font-size:21px}
+.pf{display:block;width:100%;height:64px;margin-bottom:6px}.pf rect{fill:light-dark(#1a1a1a2e,#ffffff3d)}.pf .k{fill:var(--coral)}
 .rmp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 12px}.rmp div{border:1px solid var(--edge);border-radius:12px;padding:6px 0;text-align:center;font-weight:700;font-size:17px}.rmp small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
 /* cibo */
 .seg{display:flex;gap:2px;padding:3px;margin-top:14px;border-radius:14px;background:light-dark(#1a1a1a12,#ffffff1a)}.seg button{flex:1;height:38px;border-radius:11px;text-align:center;font-size:15px;font-weight:600;color:var(--mut)}.seg button[aria-selected=true]{background:light-dark(#fff,#ffffff33);color:var(--ink);box-shadow:0 1px 3px #0000001f}.seg button:disabled{opacity:.4}
@@ -118,23 +117,22 @@ const PW='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzY1IiBoZWlnaHQ9IjM3IiB2aWV3
 const XB='<button data-x>Chiudi<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7A.996.996 0 1 0 5.7 7.11L10.59 12 5.7 16.89a.996.996 0 1 0 1.41 1.41L12 13.41l4.89 4.89a.996.996 0 1 0 1.41-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4z"/></svg></button>';
 /* Step di bici e corsa: ogni step con tempo e watt esatti o passo. Se nella corsa il passo non è scritto (parti facili), vale quello lento. */
 const LENTO='6:30–7:00',CAMM='9:30–10:30',secs=p=>{const l=p.match(/\d+:\d\d/g).map(x=>{const[a,b]=x.split(':');return a*60+ +b});return l.reduce((a,b)=>a+b)/l.length},
- zona=w=>{const f=w/(P.ftp||230);return f<.6?'Sciolto':f<.72?'Facile':f<.83?'Passo gara':f<.93?'Medio':f<1.03?'Soglia':'Sopra soglia'},
  pezzo=(x,b)=>{const m=x.match(/^(\d+) (min|s)\b(.*)$/);if(!m)return null;const t=+m[1]/(m[2]==='s'?60:1),r=m[3],q={t,tx:m[1]+' '+m[2]};
-  if(b){const w=r.match(/ a (\d+) W/);return w?{...q,v:w[1],u:'W',i:w[1]/(P.ftp||230),lab:zona(+w[1])}:null}
+  if(b){const w=r.match(/ a (\d+) W/);return w?{...q,v:w[1],u:'W',i:w[1]/(P.ftp||230)}:null}
   const p=(r.match(/\d:\d\d(?:–\d:\d\d)?(?= \/km)/)||[])[0],walk=/camminata/.test(r);if(/massimo/.test(r))return{...q,v:'Al massimo',u:'',i:1.05,lab:(r.split(', ')[1]||'')};
-  const v=p||(walk?CAMM:LENTO);return{...q,v,u:'/km',i:walk?.35:280/secs(v),lab:walk?'Camminata':/molto lent/.test(r)?'Molto lento':/sciolt/.test(r)?'Sciolto':/facil/.test(r)||(!p)?'Facile':secs(v)<275?'Allungo':''}},
+  const v=p||(walk?CAMM:LENTO);return{...q,v,u:'/km',i:walk?.35:280/secs(v),lab:walk?'camminata':''}},
  passo=(x,b)=>{const ra=x.match(/^Test: parti da (\d+) W e sali di (\d+) W/);if(ra)return{ramp:[+ra[1],+ra[2]],x};
   const al=x.match(/^(\d+) allunghi da (\d+) s/);if(al)x=`${al[1]} × ${al[2]} s a 4:00–4:20 /km, 30 s in mezzo`;
   const m=x.match(/^(\d+) × (.+?)(?:, (.+) in mezzo)?$/);if(m){const w=pezzo(m[2],b),r=m[3]&&pezzo(m[3],b);return w&&(!m[3]||r)?{n:+m[1],w,r}:{x}}
   const w=pezzo(x,b);return w?{w}:{x}};
-const riga=(q,c,da,a)=>`<div class="s1${c}"><b>${esc(q.tx)}</b><small>${[q.lab,da>=0?`minuti ${Math.round(da)}–${Math.round(a)}`:''].filter(Boolean).map((s,i)=>i?s:cap(s)).join(', ')}</small><span class="v${q.u==='W'?'':q.u?(q.v.length>5?' lg':''):' tx'}">${esc(q.v)}${q.u?`<i>${q.u}</i>`:''}</span></div>`;
-const passi=o=>{const b=o.sport==='b',{a,z,core}=split(o),B=[];let t=0;
- const blocco=(x,k)=>{const s=passo(x,b);if(s.ramp){const l=Array.from({length:12},(_,i)=>s.ramp[0]+i*s.ramp[1]);l.forEach(w=>B.push([1,w/(P.ftp||230),1]));t=NaN;return`<p style="margin-top:6px">Ogni minuto sali di ${s.ramp[1]} W, finché non reggi più.</p><div class="rmp">${l.map((w,i)=>`<div>${w} W<small>min ${i+1}</small></div>`).join('')}</div><p class="note" style="margin:0 0 6px">${esc((x.match(/\((.+)\)/)||[])[1]?cap(x.match(/\((.+)\)/)[1])+'. ':'')}Se reggi ancora, continua a salire di ${s.ramp[1]} W.</p>`}
+const riga=(q,c)=>`<div class="s1${c}"><b>${esc(q.tx)}${q.lab?`<small>${esc(q.lab)}</small>`:''}</b><span class="v${q.u==='W'?'':q.u?(q.v.length>5?' lg':''):' tx'}">${esc(q.v)}${q.u?`<i>${q.u}</i>`:''}</span></div>`;
+const passi=o=>{const b=o.sport==='b',{a,z,core}=split(o),B=[];
+ const blocco=(x,k)=>{const s=passo(x,b);if(s.ramp){const l=Array.from({length:12},(_,i)=>s.ramp[0]+i*s.ramp[1]);l.forEach(w=>B.push([1,w/(P.ftp||230),1]));return`<div style="padding:14px 0"><p>Ogni minuto sali di ${s.ramp[1]} W, finché non reggi più.</p><div class="rmp">${l.map((w,i)=>`<div>${w} W<small>min ${i+1}</small></div>`).join('')}</div><p class="note" style="margin:0">${esc((x.match(/\((.+)\)/)||[])[1]?cap(x.match(/\((.+)\)/)[1])+'. ':'')}Se reggi ancora, continua a salire di ${s.ramp[1]} W.</p></div>`}
   if(!s.w)return`<div class="s1"><b style="grid-column:1/3">${esc(x)}</b></div>`;
-  const da=t;if(s.n){for(let i=0;i<s.n;i++){B.push([s.w.t,s.w.i,1]);t+=s.w.t;if(s.r&&i<s.n-1){B.push([s.r.t,s.r.i,0]);t+=s.r.t}}
-   return`<div class="rp"><p>Ripeti ${s.n} volte, minuti ${Math.round(da)}–${Math.round(t)}</p>${riga(s.w,' k')}${s.r?riga({...s.r,tx:s.r.tx,lab:'Recupero, non dopo l’ultima'},' rc'):''}</div>`}
-  B.push([s.w.t,s.w.i,k?(s.w.i>(b?.72:.86)||core.length===1?1:0):0]);t+=s.w.t;return riga(s.w,k&&(s.w.i>(b?.72:.86)||core.length===1)?' k':'',da,t)};
- const h=(a?`<h3>Riscaldamento</h3>${blocco(a)}`:'')+`<h3>Allenamento</h3>${core.map(x=>blocco(x,1)).join('')}`+(z?`<h3>Defaticamento</h3>${blocco(z)}`:'');
+  if(s.n){for(let i=0;i<s.n;i++){B.push([s.w.t,s.w.i,1]);if(s.r&&i<s.n-1)B.push([s.r.t,s.r.i,0])}
+   return`<div class="rp"><div><p>Ripeti ${s.n} volte</p>${riga(s.w,' k')}${s.r?riga({...s.r,lab:'recupero'},' rc'):''}</div></div>`}
+  B.push([s.w.t,s.w.i,k?(s.w.i>(b?.72:.86)||core.length===1?1:0):0]);return riga(s.w,k&&(s.w.i>(b?.72:.86)||core.length===1)?' k':'')};
+ const h=(a?blocco(a):'')+core.map(x=>blocco(x,1)).join('')+(z?blocco(z):'');
  const T=B.reduce((s,q)=>s+q[0],0),mx=Math.max(...B.map(q=>q[1]),.01);let x=0;
  const pf=B.length>1?`<svg class="pf" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true">${B.map(q=>{const w=q[0]/T*300,h=Math.max(8,q[1]/mx*64),r=`<rect${q[2]?' class="k"':''} x="${x.toFixed(2)}" y="${(64-h).toFixed(1)}" width="${Math.max(.8,w-1.2).toFixed(2)}" height="${h.toFixed(1)}" rx="1.5"/>`;x+=w;return r}).join('')}</svg>`:'';
  return pf+`<div class="sg num">${h}</div>`};
@@ -413,7 +411,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.o){if(t.val
 const load=async()=>{const r=await fetch('piano.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const p=await r.json();if(JSON.stringify(p)===JSON.stringify(P))return;if(wait){wait=0;clearInterval(tm)}P=p;W=P.settimane;GIRO=null;T=now();go(view||location.hash.slice(1),!!view)};
 load().catch(()=>{$('m').innerHTML='<h1>Il piano non si è caricato</h1><p class="sub">Controlla la connessione e ricarica la pagina.</p>'});
 /* La pagina si aggiorna da sola: a ogni modifica di index.html cambia VER, e l'app aperta passa alla versione nuova. */
-const VER='20261223152500',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
+const VER='20261223153500',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
 fresh().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dl').open){if(view==='cibo')go('cibo',true);load().catch(()=>{});fresh().catch(()=>{})}});
 }</script></body></html>
