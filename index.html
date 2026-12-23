@@ -143,7 +143,7 @@ const ciboSett=(w,sel)=>`<div class="num"><table class="mt"><thead><tr><th></th>
 /* Valori per 100 g a crudo: carboidrati, proteine, grassi. Quinto valore: peso di un pezzo. Ultimo: reparto. */
 const FD={},fd0=(r,o)=>{for(const k in o)FD[k]={n:o[k][0],v:o[k].slice(1,4),u:o[k][4],r}};
 fd0('Frutta e verdura',{ban:['banana',22,1,0,120],mela:['mela',13,.3,0,150],aran:['arancia',9,.8,0,180],kiwi:['kiwi',14,1,.5,80],bosco:['frutti di bosco',8,1,.3],pat:['patate',17,2,0],verd:['verdure miste',4,1.5,.2],pom:['pomodori',4,1,.2],zuc:['zucchine',2,1.3,.1],spi:['spinaci',2,3,.4],bro:['broccoli',3,3,.4],zucca:['zucca',5,1,.1],ins:['insalata',2,1.5,.2],avo:['avocado',2,1.5,20],car:['carote',7,1,.2],fun:['funghi',1,3,.3]});
-fd0('Carne e pesce',{bres:['bresaola',0,32,2.5],pollo:['petto di pollo',0,23,1.5],tac:['fesa di tacchino',0,24,1.5],manzo:['manzo magro',0,21,5],lonza:['lonza di maiale',0,22,4],salm:['salmone',0,20,13],sgo:['sgombro',0,19,11],merl:['merluzzo',0,17.5,.7],bran:['branzino',0,19,4],gam:['gamberi sgusciati',0,19,.8],vong:['cozze sgusciate',3,12,2.5]});
+fd0('Carne e pesce',{bres:['bresaola',0,32,2.5],taf:['tacchino affettato',1,22,2],paf:['pollo affettato',1,21,2],pollo:['petto di pollo',0,23,1.5],tac:['fesa di tacchino',0,24,1.5],manzo:['manzo magro',0,21,5],lonza:['lonza di maiale',0,22,4],salm:['salmone',0,20,13],sgo:['sgombro',0,19,11],merl:['merluzzo',0,17.5,.7],bran:['branzino',0,19,4],gam:['gamberi sgusciati',0,19,.8],vong:['cozze sgusciate',3,12,2.5]});
 fd0('Latticini e uova',{yog:['yogurt greco 0%',4,10,0],latte:['latte parzialmente scremato',5,3.4,1.6],ric:['ricotta',4,9,10],fioc:['fiocchi di latte',3,12,4],uova:['uova',.5,13,10,55],parm:['parmigiano',0,33,28],feta:['feta',1,15,21],tofu:['tofu',2,13,8]});
 fd0('Pane, pasta e cereali',{riso:['riso',79,7,1],pasta:['pasta',72,12,1.5],pint:['pasta integrale',66,13,2.5],farro:['farro',67,14,2.5],orzo:['orzo',73,10,1.5],cous:['couscous',72,13,1],pol:['farina per polenta',78,8,2],gno:['gnocchi',33,4,.5],pane:['pane',50,9,2],fette:['pane',50,9,2,43],pani:['pane integrale',43,10,3],pia:['piadina',50,8,7],avena:['fiocchi d\'avena',60,13,7],corn:['corn flakes',82,7,1],gall:['gallette di riso',80,8,3]});
 fd0('Dispensa',{tonno:['tonno al naturale',0,25,1],ceci:['ceci cotti',20,8,2.5],lent:['lenticchie cotte',17,8,.5],fag:['fagioli cotti',14,8,.5],pis:['piselli surgelati',10,5.5,.4],pass:['passata di pomodoro',5,1.3,.2],pesto:['pesto',5,5,45],marm:['marmellata',60,.5,0],miele:['miele',80,0,0],datt:['datteri',68,2,0],succo:['succo di frutta',11,.3,0],noci:['noci',7,15,65],mand:['mandorle',9,21,50],ara:['burro d\'arachidi',12,25,50],olio:['olio extravergine',0,0,100]});
@@ -153,6 +153,8 @@ const quant=(k,g)=>{const F=FD[k],n=F.u?Math.round(g/F.u):0;return n?[n+'',PEZZI
 const PI=[],pi=(s,n,ck,cm,pk,p0,p1,sk,ex,t,st,x2)=>PI.push({s,n,ck,cm,pk,p0,p1,sk,ex,t,st,x2});
 /* colazione di sempre: fette da 40–45 g con marmellata o miele. Gli altri piatti restano come alternative in "Cambia piatto" */
 for(const s of['B','BL']){pi(s,'Pane e marmellata','fette',5,'yog',0,0,'marm',[],4,['Fette da 40–45 g, anche tostate.','Dividi la marmellata: circa un cucchiaio per fetta.']);pi(s,'Pane e miele','fette',5,'yog',0,0,'miele',[],4,['Fette da 40–45 g, anche tostate.','Dividi il miele: circa due cucchiaini per fetta.'])}
+/* spuntino di sempre: le stesse fette con un affettato magro, e un frutto quando servono carboidrati. A merenda solo come alternativa */
+for(const s of['N','M','S'])for(const[n,k,f]of[['tacchino','taf','mela'],['bresaola','bres','aran'],['pollo','paf','ban']])pi(s,'Pane e '+n,'fette',3,k,30,70,s==='S'?'ban':f,[],3,['Fette da 40–45 g con l\'affettato.','Se c\'è un frutto, mangialo a parte.']);
 pi('B','Porridge con banana e noci','avena',110,'yog',100,250,'miele',[['ban',120],['noci',15]],8,['Cuoci l\'avena in acqua per 5 minuti, mescolando.','Aggiungi yogurt, banana a fette e noci.']);
 pi('B','Pane tostato, uova e arancia','pani',180,'uova',110,165,'marm',[['aran',180]],10,['Tosta il pane.','Strapazza le uova a fuoco basso per 2–3 minuti.','L\'arancia a parte.']);
 pi('B','Yogurt, avena e frutti di bosco','avena',110,'yog',150,300,'miele',[['bosco',150],['mand',15]],3,['Mescola yogurt e avena, lascia riposare 5 minuti.','Copri con frutti di bosco e mandorle.']);
@@ -179,7 +181,6 @@ pi('P','Piadina con tacchino e insalata','pia',220,'tac',70,150,'succo',[['ins',
 pi('P','Pasta e fagioli','pasta',150,'parm',5,25,'pane',[['fag',200],['pass',100]],25,['Scalda fagioli e passata con acqua, frullane metà.','Cuoci la pasta nella zuppa.','Parmigiano alla fine.'],1);
 pi('P','Riso al curry con pollo e carote','riso',170,'pollo',70,180,'pane',[['car',150],['yog',50]],22,['Lessa il riso.','Rosola pollo e carote sottili con il curry per 8 minuti.','Spegni e aggiungi lo yogurt.'],1);
 pi('M','Yogurt greco, miele e mela','gall',60,'yog',120,250,'miele',[['mela',150],['miele',15]],3,['Yogurt con mela a cubetti e miele, gallette a parte.']);
-pi('M','Pane e bresaola con un frutto','pane',120,'bres',30,70,'succo',[['aran',180]],3,['Un panino con la bresaola, il frutto a parte.']);
 pi('M','Fiocchi di latte, gallette e marmellata','gall',60,'fioc',100,200,'marm',[['kiwi',160],['marm',25]],3,['Spalma i fiocchi di latte sulle gallette, marmellata sopra.','Kiwi a parte.']);
 pi('M','Latte, corn flakes e banana','corn',80,'yog',50,200,'miele',[['latte',200],['ban',120]],3,['Corn flakes e banana nel latte, yogurt a parte.']);
 pi('M','Pane, burro d\'arachidi e banana','pane',120,'yog',100,200,'miele',[['ara',15],['ban',120]],4,['Spalma il burro d\'arachidi sul pane, banana a fette sopra.','Yogurt a parte.']);
@@ -223,9 +224,11 @@ pi('L','Patate lesse e merluzzo','pat',700,'merl',100,240,'pane',[],25,['Lessa l
 const PR=Object.assign({no:[],sw:{},ore:{},sp:{},st:{},fu:[],f1:{},fr:{}},(()=>{try{return JSON.parse(localStorage.getItem('cibo'))}catch{return null}})()),salva=()=>{try{localStorage.setItem('cibo',JSON.stringify(PR))}catch{}};
 const lim=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* quantità di un piatto per arrivare a c, p, f */
+const panino=(D,c,p)=>{const fr=FD[D.sk],w=fr.u,cf=fr.v[0]*w/100;let best;for(let n=1;n<=D.cm;n++)for(const z of[0,1]){const e=Math.abs(c-n*21.5-z*cf);if(!best||e<best[0]-1)best=[e,n,z]}
+ const[,n,z]=best,I=[['fette',n*43]],tot=j=>I.reduce((s,[k,g])=>s+FD[k].v[j]*g/100,0);I.push(...D.ex.map(x=>[...x]));if(z)I.push([D.sk,w]);I.splice(1,0,[D.pk,Math.round(lim((p-tot(1))/FD[D.pk].v[1]*100,D.p0,D.p1)/10)*10]);return{D,c:tot(0),p:tot(1),f:tot(2),I}};
 const pane=(D,c)=>{const m=D.sk==='marm',[a,b]=m?[15,25]:[10,20],d=FD[D.sk].v[0]/100,n=lim(Math.round(c/33.5),2,D.cm),I=[['fette',n*43]],q=lim(Math.round((c-n*21.5)/d/5)*5,n*a,n*b);I.push([D.sk,q]);if(c-n*21.5-q*d>14)I.push(['ban',120]);
  const tot=j=>I.reduce((s,[k,g])=>s+FD[k].v[j]*g/100,0);return{D,c:tot(0),p:tot(1),f:tot(2),I}};
-const dish=(D,c,p,f)=>{if(D.ck==='fette')return pane(D,c);const I=D.ex.map(x=>[...x]),tot=j=>I.reduce((a,[k,g])=>a+FD[k].v[j]*g/100,0),add=(k,g)=>{if(g<=0)return;const l=I.find(x=>x[0]===k);l?l[1]+=g:I.push([k,g])},
+const dish=(D,c,p,f)=>{if(D.ck==='fette')return D.p1?panino(D,c,p):pane(D,c);const I=D.ex.map(x=>[...x]),tot=j=>I.reduce((a,[k,g])=>a+FD[k].v[j]*g/100,0),add=(k,g)=>{if(g<=0)return;const l=I.find(x=>x[0]===k);l?l[1]+=g:I.push([k,g])},
  rd=(k,g)=>{const u=FD[k].u;return u?Math.round(g/u)*u:g>=250?Math.round(g/25)*25:g<30?Math.round(g/5)*5:Math.round(g/10)*10},V=k=>FD[k].v,snack='SMN'.includes(D.s);
  add(D.ck,rd(D.ck,lim((c-tot(0)-V(D.pk)[0]*(D.p0+D.p1)/200)/V(D.ck)[0]*100,snack?15:30,D.cm)));
  const full=tot(1)+V(D.pk)[1]*D.p0/100>p-3;let gap=c-tot(0),sk=D.sk;
@@ -254,17 +257,17 @@ const pasti=(S0,x)=>{const S=S0.reduce((A,z)=>{const l=A[A.length-1];if(l&&z.s-l
 const conte=(w,g)=>{const L=dayOf(w,g),M=macro(w,g);if(!M)return null;const load=w===18&&(g===3||g===4),long=L.some(o=>o.min>=150&&o.sport!=='g'),test=L.some(isTest);return{L,M,load,long,test,lb:load||long||test,ld:load||M.big||(w===18&&g===2),tr:inTr(w,L)}};
 /* scelta dei piatti: una rotazione fissa per tutto il piano, così il menu non cambia da un giorno all'altro */
 const bers=(x,R)=>{const C=R.reduce((a,r)=>a+r[3],0),Q=R.reduce((a,r)=>a+r[4],0);return R.map(r=>[(x.M.c-x.tr)*r[3]/C,x.M.p*r[4]/Q])};
-const adatti=(r,base)=>PI.filter(D=>D.s===r[0]&&(!base||r[1]!=='Colazione'||D.ck==='fette')&&(r[1]!=='Cena'||r[2]<1245||D.t<=20)&&(r[1]!=='Pranzo'||D.t<=25));
+const adatti=(r,base)=>PI.filter(D=>D.s===r[0]&&(!base||D.ck==='fette'||!(r[1]==='Colazione'||base===1&&r[1]==='Spuntino'))&&(r[1]!=='Cena'||r[2]<1245||D.t<=20)&&(r[1]!=='Pranzo'||D.t<=25));
 let GIRO=null;const giro=()=>{if(GIRO)return GIRO;const nr=noRun,G0={},last={};noRun=false;const ore=PR.ore;PR.ore={};
  for(let n=0;n<126;n++){const w=Math.floor(n/7)+1,g=n%7,x=conte(w,g);if(!x)continue;const R=pasti(orari(w,g,x.L),x),B=bers(x,R),today=[];
-  G0[n]=R.map((r,i)=>{const A=adatti(r,1),off=(n*('SB'.includes(r[0][0])?1:5)+i)%A.length,seq=A.map((_,j)=>A[(off+j)%A.length]);
-   const best=seq.map((D,j)=>{const z=dish(D,B[i][0],B[i][1],'PCL'.includes(D.s)?x.M.f*.36:null),since=last[D.n]==null?99:n-last[D.n];return[D,j*.15+Math.max(0,z.p-B[i][1])*1.2+Math.max(0,B[i][1]-z.p)*.5+Math.abs(z.c-B[i][0])*.4+(since<A.length*.6?30-since:0)+('PCL'.includes(D.s)&&today.includes(D.pk)?25:0)+(r[1]==='Spuntino'&&D.ck==='pane'||i&&D.sk==='marm'?20:0)]}).sort((a,b)=>a[1]-b[1])[0][0];
+  G0[n]=R.map((r,i)=>{const A=adatti(r,x.load?2:1),off=(n*('SBNM'.includes(r[0][0])?1:5)+i)%A.length,seq=A.map((_,j)=>A[(off+j)%A.length]);
+   const best=seq.map((D,j)=>{const z=dish(D,B[i][0],B[i][1],'PCL'.includes(D.s)?x.M.f*.36:null),since=last[D.n]==null?99:n-last[D.n];return[D,j*.15+Math.max(0,z.p-B[i][1])*1.2+Math.max(0,B[i][1]-z.p)*.5+Math.abs(z.c-B[i][0])*.4+(since<A.length*.6?30-since:0)+('PCL'.includes(D.s)&&today.includes(D.pk)?25:0)+(i&&D.sk==='marm'?20:0)+((x.load||r[1]==='Merenda')&&D.p1&&D.ck==='fette'?60:0)]}).sort((a,b)=>a[1]-b[1])[0][0];
    last[best.n]=n;today.push(best.pk);return[r[1],best.n]})}
  noRun=nr;PR.ore=ore;return GIRO=G0};
 const byN=n=>PI.find(D=>D.n===n),chiave=(w,g,nome)=>`${(w-1)*7+g}|${nome}`;
 const menu=(w,g)=>{const x=conte(w,g);if(!x)return null;const S=orari(w,g,x.L),R=pasti(S,x),B=bers(x,R),n=(w-1)*7+g,used={};
  const sc=R.map(r=>{const A=adatti(r),ok=A.filter(D=>!PR.no.includes(D.n)),pool=ok.length?ok:A;used[r[1]]=(used[r[1]]||0)+1;const k=r[1]+(used[r[1]]>1?used[r[1]]:''),sw=PR.sw[chiave(w,g,k)],base=(giro()[n]||[]).filter(z=>z[0]===r[1])[used[r[1]]-1];
-  const D=[sw,base?.[1]].map(z=>z&&pool.find(D=>D.n===z)).find(Boolean)||pool[r[1]==='Colazione'?0:n%pool.length];return{k,r,D,pool}});
+  const D=[sw,base?.[1]].map(z=>z&&pool.find(D=>D.n===z)).find(Boolean)||pool[pool[0].ck==='fette'?0:n%pool.length];return{k,r,D,pool}});
  let dc=0,dp=0,ff=0;const Z=[],ap=sc.reduce((a,s)=>a+('PCL'.includes(s.D.s)?1:0),0);let left=ap;
  sc.forEach((s,i)=>{if('PCL'.includes(s.D.s))return;let D=s.D;if(x.M.f>90&&s.D.s==='M')D={...D,ex:[...D.ex.filter(e=>e[0]!=='mand'),['mand',40]]};const z=dish(D,B[i][0],B[i][1],null);Z[i]=z;dc+=B[i][0]-z.c;dp+=B[i][1]-z.p;ff+=z.f});
  sc.forEach((s,i)=>{if(Z[i])return;const c=B[i][0]+dc/left,p=B[i][1]+dp/left,z=dish(s.D,c,p,(x.M.f-ff)/left);dc=dc-dc/left+c-z.c;dp=dp-dp/left+p-z.p;ff+=z.f;left--;Z[i]=z});
@@ -373,7 +376,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.o){if(t.val
 const load=async()=>{const r=await fetch('piano.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const p=await r.json();if(JSON.stringify(p)===JSON.stringify(P))return;if(wait){wait=0;clearInterval(tm)}P=p;W=P.settimane;GIRO=null;T=now();go(view||location.hash.slice(1),!!view)};
 load().catch(()=>{$('m').innerHTML='<h1>Il piano non si è caricato</h1><p class="sub">Controlla la connessione e ricarica la pagina.</p>'});
 /* La pagina si aggiorna da sola: a ogni modifica di index.html cambia VER, e l'app aperta passa alla versione nuova. */
-const VER='20261223094959',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
+const VER='20261223095437',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
 fresh().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dl').open){if(view==='cibo')go('cibo',true);load().catch(()=>{});fresh().catch(()=>{})}});
 }</script></body></html>
