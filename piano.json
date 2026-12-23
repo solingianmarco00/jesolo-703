@@ -15,7 +15,7 @@
 {"data":"2026-12-22","testo":"Nuova webapp. Ora anche corsa, nuoto e palestra hanno tutti gli step."},
 {"data":"2026-12-22","testo":"Ogni step in bici ora ha i suoi watt esatti, calcolati su una FTP di 230 W."},
 {"data":"2026-12-22","testo":"Piano creato dai dati Strava. Obiettivo base 5:30, sfida 5:17."}
-],"forma": [{"data": "2026-11-16", "sport": "b", "w": 154, "bpm": 147}, {"data": "2026-11-18", "sport": "b", "w": 142, "bpm": 140}, {"data": "2026-11-25", "sport": "b", "w": 149, "bpm": 143}, {"data": "2026-12-22", "sport": "b", "w": 141, "bpm": 143}],
+],"forma": [{"data": "2026-11-16", "sport": "b", "w": 154, "bpm": 147}, {"data": "2026-11-18", "sport": "b", "w": 142, "bpm": 140}, {"data": "2026-11-25", "sport": "b", "w": 149, "bpm": 143}],
  "bilancio": null,
  "settimane":[
 {"n":1,"fase":"Ripartenza","nota":"Conta solo la regolarità. Tutto facile: devi riuscire a parlare.","sedute":[
