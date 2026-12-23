@@ -1,15 +1,25 @@
 {
- "name": "Piano Jesolo 70.3",
- "short_name": "Jesolo 70.3",
+ "name": "Tri Coach",
+ "short_name": "Tri Coach",
  "lang": "it",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#dcebfa",
+ "background_color": "#10161d",
  "theme_color": "#dcebfa",
  "icons": [
   {
-   "src": "icon.png",
+   "src": "icona-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-512.png",
    "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-1024.png",
+   "sizes": "1024x1024",
    "type": "image/png"
   }
  ]
