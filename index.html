@@ -183,6 +183,13 @@ pi('M','Latte, corn flakes e banana','corn',80,'yog',50,200,'miele',[['latte',20
 pi('M','Pane, burro d\'arachidi e banana','pane',120,'yog',100,200,'miele',[['ara',15],['ban',120]],4,['Spalma il burro d\'arachidi sul pane, banana a fette sopra.','Yogurt a parte.']);
 pi('M','Yogurt con avena e frutti di bosco','avena',70,'yog',150,250,'miele',[['bosco',100]],3,['Mescola tutto e lascia riposare 5 minuti.']);
 pi('M','Pane, ricotta e miele','pane',120,'ric',60,140,'miele',[['miele',15]],3,['Tosta il pane, spalma la ricotta e finisci con il miele.']);
+pi('N','Mela, mandorle e gallette','gall',40,'yog',0,0,'miele',[['mela',150],['mand',20]],1,['Mela a spicchi con le mandorle, gallette a parte.']);
+pi('N','Yogurt greco e frutti di bosco','avena',40,'yog',100,170,'miele',[['bosco',100]],3,['Mescola yogurt, avena e frutti di bosco.']);
+pi('N','Banana e pane con burro d\'arachidi','pane',60,'yog',0,0,'miele',[['ban',120],['ara',15]],3,['Spalma il burro d\'arachidi sul pane, banana a parte.']);
+pi('N','Pane tostato con ricotta e miele','pane',80,'ric',40,80,'miele',[['miele',10]],3,['Tosta il pane, spalma la ricotta e finisci con il miele.']);
+pi('N','Kiwi, yogurt e gallette','gall',40,'yog',100,170,'miele',[['kiwi',160]],2,['Yogurt con il kiwi a pezzi, gallette a parte.']);
+pi('N','Gallette, bresaola e arancia','gall',50,'bres',20,40,'miele',[['aran',180]],2,['Bresaola sulle gallette, arancia a parte.']);
+pi('N','Latte, pane e marmellata','pane',80,'yog',0,0,'marm',[['latte',200],['marm',20]],3,['Pane con la marmellata e un bicchiere di latte.']);
 pi('S','Pane e marmellata','pane',100,'yog',0,0,'marm',[['marm',25]],2,['Pane bianco, così lo digerisci in fretta.']);
 pi('S','Banana, gallette e miele','gall',60,'yog',0,0,'miele',[['ban',120],['miele',10]],2,['Gallette con il miele, banana a parte.']);
 pi('S','Gallette e marmellata','gall',70,'yog',0,0,'marm',[['marm',25]],2,['Spalma la marmellata sulle gallette.']);
@@ -215,7 +222,7 @@ const PR=Object.assign({no:[],sw:{},ore:{},sp:{},st:{},fu:[],f1:{},fr:{}},(()=>{
 const lim=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* quantità di un piatto per arrivare a c, p, f */
 const dish=(D,c,p,f)=>{const I=D.ex.map(x=>[...x]),tot=j=>I.reduce((a,[k,g])=>a+FD[k].v[j]*g/100,0),add=(k,g)=>{if(g<=0)return;const l=I.find(x=>x[0]===k);l?l[1]+=g:I.push([k,g])},
- rd=(k,g)=>{const u=FD[k].u;return u?Math.round(g/u)*u:g>=250?Math.round(g/25)*25:g<30?Math.round(g/5)*5:Math.round(g/10)*10},V=k=>FD[k].v,snack='SM'.includes(D.s);
+ rd=(k,g)=>{const u=FD[k].u;return u?Math.round(g/u)*u:g>=250?Math.round(g/25)*25:g<30?Math.round(g/5)*5:Math.round(g/10)*10},V=k=>FD[k].v,snack='SMN'.includes(D.s);
  add(D.ck,rd(D.ck,lim((c-tot(0)-V(D.pk)[0]*(D.p0+D.p1)/200)/V(D.ck)[0]*100,snack?15:30,D.cm)));
  const full=tot(1)+V(D.pk)[1]*D.p0/100>p-3;let gap=c-tot(0),sk=D.sk;
  if(gap>9){if(sk==='pane'&&full)sk='ban';if(sk==='ban')add('ban',Math.min(2,Math.round(gap/26))*120);else add(sk,rd(sk,Math.min({miele:30,marm:50,pane:130,succo:400}[sk],gap/V(sk)[0]*100)))}
@@ -234,11 +241,12 @@ const orari=(w,g,L)=>{const n=(w-1)*7+g,fest=g>4||FESTE.includes(n);let bici=nul
 /* pasti della giornata attorno alle sedute: [tipo, nome, minuto, quota carboidrati, quota proteine] */
 const pasti=(S0,x)=>{const S=S0.reduce((A,z)=>{const l=A[A.length-1];if(l&&z.s-l.e<60){l.e=Math.max(l.e,z.e);l.d=1}else A.push({...z});return A},[]),R=[],a=S[0],m=S.find(z=>z.s>=720&&z.s<930),v=S.find(z=>z.s>=930),mor=S.filter(z=>z.s<720),dura=z=>z.d||hard(z.o)||z.o.min>=90;let col=480,pr;
  if(a&&a.s<450){R.push(['S','Prima di allenarti',Math.max(300,a.s-45),9,2]);col=mor[mor.length-1].e+30}else if(a&&a.s<720)col=Math.max(390,a.s-(dura(a)?180:120));
- R.push([x.lb?'BL':'B','Colazione',col,mor.length&&dura(mor[0])?30:26,22]);
- if(m)R.push(['S','Prima di allenarti',m.s-75,9,2]);
- pr=m?m.e+30:Math.max(780,mor.length?mor[mor.length-1].e+45:0);R.push([x.load?'L':'P','Pranzo',pr,31,32]);
- let me=v?v.s-75:pr+(pr>870?150:210),l2=pr;if(me-pr>=75){R.push([x.load||(v&&v.o.sport!=='g'&&dura(v))?'S':'M','Merenda',me,14,14]);l2=me}
- R.push([x.load||x.ld?'L':'C','Cena',Math.max(1200,l2+120,v?S[S.length-1].e+45:0),28,32]);return R.map(r=>{r[2]=q15(r[2]);return r})};
+ R.push([x.lb?'BL':'B','Colazione',col,mor.length&&dura(mor[0])?28:22,19]);
+ pr=m?m.e+30:Math.max(780,mor.length?mor[mor.length-1].e+45:0);
+ const fm=mor.length?mor[mor.length-1].e:0,sp=m?m.s-90:mor.length&&a.s>=450?fm+30:(col+pr)/2;if(sp-col>=90&&(m||pr-sp>=90))R.push([m||x.load?'S':'N','Spuntino',sp,10,m||x.load?3:8]);
+ R.push([x.load?'L':'P','Pranzo',pr,30,31]);
+ let me=v?v.s-75:pr+(pr>870?150:210),l2=pr;if(me-pr>=75){R.push([x.load||(v&&v.o.sport!=='g'&&dura(v))?'S':'M','Merenda',me,12,12]);l2=me}
+ R.push([x.load||x.ld?'L':'C','Cena',Math.max(1200,l2+120,v?S[S.length-1].e+45:0),26,30]);return R.map(r=>{r[2]=q15(r[2]);return r})};
 const conte=(w,g)=>{const L=dayOf(w,g),M=macro(w,g);if(!M)return null;const load=w===18&&(g===3||g===4),long=L.some(o=>o.min>=150&&o.sport!=='g'),test=L.some(isTest);return{L,M,load,long,test,lb:load||long||test,ld:load||M.big||(w===18&&g===2),tr:inTr(w,L)}};
 /* scelta dei piatti: una rotazione fissa per tutto il piano, così il menu non cambia da un giorno all'altro */
 const bers=(x,R)=>{const C=R.reduce((a,r)=>a+r[3],0),Q=R.reduce((a,r)=>a+r[4],0);return R.map(r=>[(x.M.c-x.tr)*r[3]/C,x.M.p*r[4]/Q])};
@@ -361,7 +369,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.o){if(t.val
 const load=async()=>{const r=await fetch('piano.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const p=await r.json();if(JSON.stringify(p)===JSON.stringify(P))return;if(wait){wait=0;clearInterval(tm)}P=p;W=P.settimane;GIRO=null;T=now();go(view||location.hash.slice(1),!!view)};
 load().catch(()=>{$('m').innerHTML='<h1>Il piano non si è caricato</h1><p class="sub">Controlla la connessione e ricarica la pagina.</p>'});
 /* La pagina si aggiorna da sola: a ogni modifica di index.html cambia VER, e l'app aperta passa alla versione nuova. */
-const VER='20261223093626',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
+const VER='20261223094100',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
 fresh().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dl').open){if(view==='cibo')go('cibo',true);load().catch(()=>{});fresh().catch(()=>{})}});
 }</script></body></html>
