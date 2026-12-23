@@ -341,7 +341,7 @@ const stime=()=>{const x=P.stime;if(!x)return'';const K=['s','b','r','t'],tot=o=
  <p class="note">${esc(x.nota)} Sono stime, non misure: vento, mare e temperatura possono spostarle di diversi minuti.</p></div>`};
 let wait=0,tm;
 const ASK='https://claude.ai/new?q='+encodeURIComponent('Avvia adesso la mia attività programmata "Aggiorna piano Jesolo da Strava", senza aspettare le 21.');
-const upd=()=>{const d=$('dl');d.innerHTML=`<div class="x"><b style="font-size:22px">Aggiorna da Strava</b>${XB}</div><ol class="stp"><li>Si apre Claude con la richiesta già scritta: premi Invia.</li><li>Claude legge Strava e aggiorna piano, calendario e questa app. Ci vogliono alcuni minuti.</li><li>Torna qui: i dati nuovi compaiono da soli.</li></ol><a class="pill on" data-ask href="${ASK}" target="_blank" rel="noopener">Apri Claude</a>`;(d.showModal(),d.focus())};
+const upd=()=>{const d=$('dl');d.innerHTML=`<div class="x"><b style="font-size:22px">Aggiorna da Strava</b>${XB}</div><ol class="stp"><li>Si apre Claude con la richiesta già scritta: premi Invia.</li><li>Claude legge Strava e aggiorna il piano e questa app. Ci vogliono alcuni minuti.</li><li>Torna qui: i dati nuovi compaiono da soli.</li></ol><a class="pill on" data-ask href="${ASK}" target="_blank" rel="noopener">Apri Claude</a>`;(d.showModal(),d.focus())};
 const poll=()=>{clearInterval(tm);wait=Date.now();tm=setInterval(()=>{if(Date.now()-wait>18e5){clearInterval(tm);wait=0;if(view==='settimana'&&!$('dl').open)go('settimana',true)}else if(!document.hidden)load().catch(()=>{})},20000)};
 const range=n=>`${fd(dt(n,0),{day:'numeric',month:'short'})} – ${fd(dt(n,6),{day:'numeric',month:'short'})}`;
 /* titolo della settimana, solo in Weekly */
@@ -384,7 +384,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.o){if(t.val
 const load=async()=>{const r=await fetch('piano.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const p=await r.json();if(JSON.stringify(p)===JSON.stringify(P))return;if(wait){wait=0;clearInterval(tm)}P=p;W=P.settimane;GIRO=null;T=now();go(view||location.hash.slice(1),!!view)};
 load().catch(()=>{$('m').innerHTML='<h1>Il piano non si è caricato</h1><p class="sub">Controlla la connessione e ricarica la pagina.</p>'});
 /* La pagina si aggiorna da sola: a ogni modifica di index.html cambia VER, e l'app aperta passa alla versione nuova. */
-const VER='20261223112000',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
+const VER='20261223150000',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
 fresh().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dl').open){if(view==='cibo')go('cibo',true);load().catch(()=>{});fresh().catch(()=>{})}});
 }</script></body></html>
