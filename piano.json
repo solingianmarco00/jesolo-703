@@ -1,8 +1,8 @@
-{"aggiornato":"2026-12-24","ora":"21:03","ftp":230,
+{"aggiornato":"2026-12-25","ora":"21:03","ftp":230,
 "feedback":{"data": "2026-12-24", "sport": "b", "titolo": "Rulli facili", "livello": "benissimo", "voto": "Centrata in pieno", "dati": [["Durata", "45 min"], ["Parte centrale", "144 W"], ["Cadenza", "86 rpm"]], "testo": "Durata esatta e watt centrati in ogni parte: 118 nel riscaldamento, 144 nei 30 minuti centrali contro i 145 previsti, 115 nel defaticamento. Sforzo costante dall'inizio alla fine. In questa settimana i battiti non contano per il giudizio.", "poi": "nella bici facile di sabato tieni gli stessi 145 W, ma per 60 minuti: parti piano e non alzare il ritmo nel finale."},
 "stime":{"data":"2026-12-22","oggi":{"s":40,"b":171,"r":128,"t":9},"fine":{"s":36,"b":160,"r":112,"t":9},"nota":"Stima prudente da nuoto di novembre, FTP 230 W e mezza di ottobre, tenendo conto dello stop."},
 "test":[
-{"data":"2026-10-18","tipo":"corsa","nome":"Mezza di Roma","valore":"1:47","nota":"179 battiti medi"},
+{"data":"2026-10-18","tipo":"corsa","nome":"Mezza maratona","valore":"1:47","nota":"179 battiti medi"},
 {"data":"2026-10-29","tipo":"bici","nome":"Ramp test","valore":"230 W","nota":"300 W nell'ultimo minuto"},
 {"data":"2026-11-23","tipo":"nuoto","nome":"3 × 300 m","valore":"1:55 /100 m","nota":""}
 ],"diario":[
