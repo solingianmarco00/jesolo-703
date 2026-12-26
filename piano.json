@@ -33,7 +33,7 @@
 {"id": "S01-4a", "g": 3, "sport": "b", "min": 45, "titolo": "Rulli facili", "dettagli": "Cadenza 85–90. Se ti senti scarico, saltala.", "stato": "fatta", "livello": "benissimo", "reale": "45 min, 135 W, 139 bpm", "minfatti": 45, "passi": ["10 min sciolti a 115 W", "30 min a 145 W", "5 min sciolti a 115 W"]},
 {"id": "S01-5a", "g": 4, "sport": "x", "min": 0, "titolo": "Riposo", "dettagli": "10 minuti di mobilità."},
 {"id": "S01-6a", "g": 5, "sport": "b", "min": 75, "titolo": "Bici facile", "chiave": 1, "dettagli": "Percorso piatto.", "stato": "fatta", "livello": "benissimo", "reale": "71 min, 143 W, 139 bpm", "minfatti": 71, "passi": ["10 min sciolti a 115 W", "60 min a 145 W", "5 min sciolti a 115 W"]},
-{"id": "S01-7a", "g": 6, "sport": "r", "min": 40, "titolo": "Corsa facile", "chiave": 1, "dettagli": "Punta a restare sotto 161 battiti. Se sali un po', rallenta ma continua a correre.", "passi": ["5 min di camminata svelta", "30 min facili a 6:00–6:30 /km", "5 min sciolti"]}
+{"id": "S01-7a", "g": 6, "sport": "r", "min": 40, "titolo": "Corsa facile", "chiave": 1, "dettagli": "La camminata non si registra: i suoi 5 minuti contano sempre come fatti, quindi 35 minuti di corsa registrati valgono 40. Punta a restare sotto 161 battiti. Se sali un po', rallenta ma continua a correre.", "passi": ["5 min di camminata svelta", "30 min facili a 6:00–6:30 /km", "5 min sciolti"]}
 ]},
 {"n": 2, "fase": "Ripartenza", "nota": "Si riparte sul serio, senza nuoto. Se i battiti sono più alti del solito, fai tutto a ritmo facile.","sedute":[
 {"id": "S02-1b", "g": 0, "sport": "x", "min": 0, "kcal": 1100, "emoji": "⛷️", "titolo": "Sci", "dettagli": "Impegnativa per le gambe"},
