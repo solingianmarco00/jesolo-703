@@ -243,7 +243,10 @@ for(const s of['B','BL']){pi(s,'Pane e marmellata','fette',5,'yog',0,0,'marm',[[
 pi('W','Proteine in polvere e banana','ban',120,'polv',30,30,'miele',[],2,['Un misurino da 30 g, sciolto in 250–300 ml di acqua.','La banana a parte, o frullata insieme.']);
 pi('W','Yogurt greco e banana','ban',120,'yog',200,250,'miele',[],2,['Taglia la banana nello yogurt.']);
 /* spuntino di sempre: le stesse fette con un affettato magro, e un frutto quando servono carboidrati. A merenda solo come alternativa */
-for(const s of['N','M','S'])for(const[n,k,f]of[['ricotta','ric','mela'],['uovo sodo','uova','aran'],['tonno','tonno','mela'],['tacchino','taf','mela'],['bresaola','bres','aran'],['pollo','paf','ban']])pi(s,'Pane e '+n,'fette',3,k,...({uova:[55,55],ric:[60,100]}[k]||[30,70]),s==='S'?'ban':f,[],k==='uova'?10:3,[k==='uova'?'Cuoci l\'uovo 9 minuti dall\'ebollizione e mettilo a fette sul pane.':'Fette da 40–45 g con '+({ric:'la ricotta',tonno:'il tonno sgocciolato'}[k]||'l\'affettato')+'.','Se c\'è un frutto, mangialo a parte.']);
+for(const s of['N','M','S']){const fr=f=>s==='S'?'ban':f,fine='Se c\'è un frutto, mangialo a parte.';
+ for(const[n,k,f]of[['tacchino','taf','mela'],['bresaola','bres','aran'],['pollo','paf','ban']])pi(s,'Toast con '+n,'fette',3,k,30,60,fr(f),[],5,[k==='bres'?'Tosta il pane e aggiungi la bresaola a caldo spento.':'Tosta il pane con l\'affettato dentro, 2 minuti per lato.',fine]);
+ pi(s,'Pane e ricotta','fette',3,'ric',60,100,fr('mela'),[],3,['Fette da 40–45 g con la ricotta.',fine]);
+ pi(s,'Pane e tonno','fette',3,'tonno',30,70,fr('mela'),[],3,['Fette da 40–45 g con il tonno sgocciolato.',fine])}
 pi('B','Pane tostato, uova e arancia','pani',180,'uova',110,165,'marm',[['aran',180]],10,['Tosta il pane.','Strapazza le uova a fuoco basso per 2–3 minuti.','L\'arancia a parte.']);
 pi('B','Pane, ricotta e miele con kiwi','pani',180,'ric',100,150,'miele',[['miele',20],['kiwi',160],['latte',200]],5,['Tosta il pane e spalma ricotta e miele.','Kiwi e un bicchiere di latte a parte.']);
 pi('B','Pane, avocado e uova','pani',180,'uova',110,165,'marm',[['avo',50],['aran',180]],12,['Cuoci le uova 7 minuti dall\'ebollizione.','Schiaccia l\'avocado sul pane tostato con sale e limone, uova sopra.','L\'arancia a parte.']);
@@ -256,6 +259,7 @@ pi('P','Pasta e ceci','pasta',150,'parm',5,25,'pane',[['ceci',200],['pass',100]]
 pi('P','Couscous, tacchino e verdure','cous',160,'tac',70,170,'pane',[['verd',250]],15,['Copri il couscous con acqua bollente, 5 minuti.','Salta le verdure e il tacchino a strisce per 7–8 minuti.','Mescola e condisci.'],1);
 pi('P','Riso, ceci e spinaci con uovo','riso',150,'uova',55,110,'pane',[['ceci',150],['spi',150]],20,['Lessa il riso.','Fai appassire gli spinaci con i ceci.','Unisci e completa con l\'uovo sodo.'],1);
 pi('P','Riso saltato con uova e verdure','riso',170,'uova',110,165,'pane',[['verd',200]],18,['Lessa il riso, o usa quello di ieri.','Salta le verdure, sposta di lato e strapazza le uova.','Aggiungi il riso e fai saltare 2 minuti.']);
+pi('P','Uova sode, patate e pomodori','pat',600,'uova',110,165,'pane',[['pom',200]],25,['Lessa le patate a cubetti per 15 minuti.','Cuoci le uova 9 minuti dall\'ebollizione.','Condisci tutto con un filo d\'olio, pomodori a parte.']);
 pi('P','Pasta con bresaola e pomodoro','pasta',170,'bres',30,100,'pane',[['pom',200]],14,['Lessa la pasta.','Condisci con pomodoro crudo, olio e bresaola a strisce.']);
 pi('P','Orzo con feta e pomodori','orzo',160,'feta',50,90,'pane',[['pom',250]],25,['Lessa l\'orzo e raffreddalo.','Unisci pomodori e feta a cubetti.'],1);
 pi('P','Riso con tacchino e piselli','riso',170,'tac',60,170,'pane',[['pis',120]],18,['Lessa il riso, i piselli negli ultimi 5 minuti.','Salta il tacchino a strisce per 6–7 minuti, finché è cotto al centro.','Unisci con limone e olio.'],1);
@@ -284,7 +288,9 @@ pi('C','Manzo alla piastra, patate e verdure','pat',600,'manzo',110,200,'pane',[
 pi('C','Merluzzo al pomodoro con riso','riso',150,'merl',120,260,'pane',[['pom',250]],20,['Lessa il riso.','Cuoci i pomodori 5 minuti, aggiungi il merluzzo e copri per 8–10.']);
 pi('C','Pasta con zucchine e uova','pasta',160,'uova',110,165,'pane',[['zuc',200],['parm',15]],20,['Lessa la pasta.','Salta le zucchine a rondelle per 6–7 minuti.','Spegni, unisci le uova sbattute con il parmigiano e mescola con la pasta calda finché si rapprendono.']);
 pi('C','Pollo al limone, patate e verdure','pat',600,'pollo',100,200,'pane',[['verd',250]],35,['Patate e verdure in forno a 200 °C per 30 minuti.','Pollo in padella 5–6 minuti per lato, limone alla fine.']);
-pi('C','Frittata di verdure con pane','pani',220,'uova',110,220,'marm',[['verd',250],['parm',10]],18,['Cuoci le verdure in padella per 8 minuti.','Versa le uova sbattute con il parmigiano, 4 minuti per lato.']);
+pi('C','Uova sode, pane e verdure','pani',220,'uova',110,165,'pane',[['verd',250]],15,['Cuoci le uova 9 minuti dall\'ebollizione.','Scalda le verdure in padella per 8 minuti.','Filo d\'olio sulle uova, pane tostato a parte.']);
+pi('C','Frittata di verdure con pane','pani',220,'uova',165,220,'pane',[['verd',250],['parm',10]],18,['Cuoci le verdure in padella per 8 minuti.','Versa le uova sbattute con il parmigiano, 4 minuti per lato.']);
+pi('C','Frittata di zucchine e patate','pat',600,'uova',165,220,'pane',[['zuc',200],['parm',10]],30,['Lessa le patate a cubetti per 12 minuti e tienine metà come contorno.','Salta zucchine e il resto delle patate in padella per 8 minuti.','Versa le uova sbattute con il parmigiano, 4 minuti per lato.']);
 pi('C','Branzino, riso e zucchine','riso',150,'bran',120,230,'pane',[['zuc',200]],20,['Lessa il riso.','Cuoci i filetti di branzino in padella, 3–4 minuti per lato.','Zucchine a rondelle nella stessa padella.']);
 pi('C','Branzino al forno con patate e pomodori','pat',600,'bran',120,240,'pane',[['pom',200]],35,['Patate sottili in forno a 200 °C per 20 minuti.','Aggiungi filetti di branzino e pomodori, altri 12.']);
 pi('C','Hamburger di manzo con pane e verdure','pane',200,'manzo',100,190,'succo',[['verd',150],['pom',150]],15,['Forma l\'hamburger e cuocilo bene anche al centro, 4–5 minuti per lato.','Componi il panino con i pomodori, verdure in padella a parte.']);
@@ -307,7 +313,7 @@ const PR=Object.assign({no:[],sw:{},ore:{},sp:{},st:{},fu:[],f1:{},fr:{}},(()=>{
 const lim=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* quantità di un piatto per arrivare a c, p, f */
 const panino=(D,c,p)=>{const fr=FD[D.sk],w=fr.u,cf=fr.v[0]*w/100;let best;for(let n=1;n<=D.cm;n++)for(const z of[0,1]){const e=Math.abs(c-n*21.5-z*cf);if(!best||e<best[0]-1)best=[e,n,z]}
- const[,n,z]=best,I=[['fette',n*43]],tot=j=>I.reduce((s,[k,g])=>s+FD[k].v[j]*g/100,0);I.push(...D.ex.map(x=>[...x]));if(z)I.push([D.sk,w]);I.splice(1,0,[D.pk,D.p0===D.p1?D.p0:Math.round(lim((p-tot(1))/FD[D.pk].v[1]*100,D.p0,D.p1)/10)*10]);return{D,c:tot(0),p:tot(1),f:tot(2),I}};
+ const[,n,z]=best,I=[['fette',n*43]],tot=j=>I.reduce((s,[k,g])=>s+FD[k].v[j]*g/100,0);I.push(...D.ex.map(x=>[...x]));if(z)I.push([D.sk,w]);I.splice(1,0,[D.pk,(u=>Math.round(lim((p-tot(1))/FD[D.pk].v[1]*100,D.p0,D.p1)/u)*u)(FD[D.pk].u||10)]);return{D,c:tot(0),p:tot(1),f:tot(2),I}};
 const pane=(D,c)=>{const m=D.sk==='marm',mx=m?50:40,d=FD[D.sk].v[0]/100,c0=c-D.ex.reduce((z,[k,g])=>z+FD[k].v[0]*g/100,0),n=lim(Math.round((c0-mx*d)/21.5),2,D.cm),b=c0-n*21.5-mx*d>14?26.4:0,q=lim(Math.round((c0-n*21.5-b)/d/5)*5,15,mx),I=[['fette',n*43],[D.sk,q],...D.ex.map(x=>[...x])];if(b)I.push(['ban',120]);
  const tot=j=>I.reduce((s,[k,g])=>s+FD[k].v[j]*g/100,0);return{D,c:tot(0),p:tot(1),f:tot(2),I}};
 const dish=(D,c,p,f)=>{if(D.ck==='fette')return D.p1?panino(D,c,p):pane(D,c);const I=D.ex.map(x=>[...x]),tot=j=>I.reduce((a,[k,g])=>a+FD[k].v[j]*g/100,0),add=(k,g)=>{if(g<=0)return;const l=I.find(x=>x[0]===k);l?l[1]+=g:I.push([k,g])},
@@ -342,11 +348,11 @@ const conte=(w,g)=>{const L=dayOf(w,g),M=macro(w,g);if(!M)return null;const load
 /* scelta dei piatti: una rotazione fissa per tutto il piano, così il menu non cambia da un giorno all'altro */
 const bers=(x,R)=>{const C=R.reduce((a,r)=>a+r[3],0),Q=R.reduce((a,r)=>a+r[4],0);return R.map(r=>[(x.M.c-x.tr)*r[3]/C,x.M.p*r[4]/Q])};
 const adatti=(r,base)=>PI.filter(D=>D.s===r[0]&&(!base||D.ck==='fette'||!(r[1]==='Colazione'||base===1&&r[1]==='Spuntino'))&&(r[1]!=='Cena'||r[2]<1245||D.t<=20)&&(r[1]!=='Pranzo'||D.t<=25));
-let GIRO=null;const giro=()=>{if(GIRO)return GIRO;const nr=noRun,G0={},last={},AF=['bres','taf','paf'],aff=[];noRun=false;const ore=PR.ore;PR.ore={};
+let GIRO=null;const giro=()=>{if(GIRO)return GIRO;const nr=noRun,G0={},last={},AF=['bres','taf','paf'],aff=[],uo=[];noRun=false;const ore=PR.ore;PR.ore={};
  for(let n=0;n<126;n++){const w=Math.floor(n/7)+1,g=n%7,x=conte(w,g);if(!x)continue;const R=pasti(orari(w,g,x.L),x),B=bers(x,R),today=[];
   G0[n]=R.map((r,i)=>{const A=adatti(r,x.load?2:1),off=(n*('SBNM'.includes(r[0][0])?1:5)+i)%A.length,seq=A.map((_,j)=>A[(off+j)%A.length]);
-   const best=seq.map((D,j)=>{const z=dish(D,B[i][0],B[i][1],'PCL'.includes(D.s)?x.M.f*.36:null),since=last[D.n]==null?99:n-last[D.n];return[D,j*.15+Math.max(0,z.p-B[i][1])*1.2+Math.max(0,B[i][1]-z.p)*.5+Math.abs(z.c-B[i][0])*.4+(since<A.length*.6?30-since:0)+('PCL'.includes(D.s)&&today.includes(D.pk)?25:0)+(i&&D.sk==='marm'?20:0)+(AF.includes(D.pk)&&aff.filter(z=>n-z<7).length?200:0)+(r[0]==='W'&&D.pk!=='polv'?99:0)+((x.load||r[1]==='Merenda')&&D.p1&&D.ck==='fette'?60:0)]}).sort((a,b)=>a[1]-b[1])[0][0];
-   last[best.n]=n;today.push(best.pk);if(AF.includes(best.pk))aff.push(n);return[r[1],best.n]})}
+   const best=seq.map((D,j)=>{const z=dish(D,B[i][0],B[i][1],'PCL'.includes(D.s)?x.M.f*.36:null),since=last[D.n]==null?99:n-last[D.n];return[D,j*.15+Math.max(0,z.p-B[i][1])*1.2+Math.max(0,B[i][1]-z.p)*.5+Math.abs(z.c-B[i][0])*.4+(since<A.length*.6?30-since:0)+('PCL'.includes(D.s)&&today.includes(D.pk)?25:0)+(i&&D.sk==='marm'?20:0)+(AF.includes(D.pk)?(aff.filter(z=>n-z<7).length>2||aff.includes(n)||aff.includes(n-1)?200:D.ck==='fette'?-25:0):0)-(/^Toast/.test(D.n)?Math.min(since,15):0)+('PCL'.includes(D.s)&&D.pk==='uova'?(uo.filter(z=>n-z[0]<7&&(z[1]==='C')===(D.s==='C')).length>=(D.s==='C'?2:1)||uo.some(z=>n-z[0]<2)?150:-45-(/^Frittata/.test(D.n)?10:0)):0)+(r[0]==='W'&&D.pk!=='polv'?99:0)+((x.load||r[1]==='Merenda')&&D.p1&&D.ck==='fette'?60:0)]}).sort((a,b)=>a[1]-b[1])[0][0];
+   last[best.n]=n;if('PCL'.includes(best.s)&&best.pk==='uova')uo.push([n,best.s]);today.push(best.pk);if(AF.includes(best.pk))aff.push(n);return[r[1],best.n]})}
  noRun=nr;PR.ore=ore;return GIRO=G0};
 const byN=n=>PI.find(D=>D.n===n),chiave=(w,g,nome)=>`${(w-1)*7+g}|${nome}`;
 const menu=(w,g)=>{const x=conte(w,g);if(!x)return null;const S=orari(w,g,x.L),R=pasti(S,x),B=bers(x,R),n=(w-1)*7+g,used={};
@@ -513,7 +519,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tp){const i
 const load=async()=>{const r=await fetch('piano.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const p=await r.json(),an=await fetch('analisi.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'}).then(q=>q.ok?q.json():AN).catch(()=>AN);if(JSON.stringify([p,an])===JSON.stringify([P,AN]))return;AN=an;if(wait){wait=0;clearInterval(tm)}P=p;W=P.settimane;GIRO=null;T=now();go(view||location.hash.slice(1),!!view)};
 load().catch(()=>{$('m').innerHTML='<h1>Il piano non si è caricato</h1><p class="sub">Controlla la connessione e ricarica la pagina.</p>'});
 /* La pagina si aggiorna da sola: a ogni modifica di index.html cambia VER, e l'app aperta passa alla versione nuova. */
-const VER='20270102093500',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
+const VER='20270102110500',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
 fresh().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dl').open){if(view==='cibo')go('cibo',true);load().catch(()=>{});fresh().catch(()=>{})}});
 }</script></body></html>
