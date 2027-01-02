@@ -231,7 +231,7 @@ fd0('Frutta e verdura',{ban:['banana',22,1,0,120],mela:['mela',13,.3,0,150],aran
 fd0('Carne e pesce',{bres:['bresaola',0,32,2.5],taf:['tacchino affettato',1,22,2],paf:['pollo affettato',1,21,2],pollo:['petto di pollo',0,23,1.5],tac:['fesa di tacchino',0,24,1.5],manzo:['manzo magro',0,21,5],lonza:['lonza di maiale',0,22,4],merl:['merluzzo',0,17.5,.7],bran:['branzino',0,19,4]});
 fd0('Latticini e uova',{yog:['yogurt greco 0%',4,10,0],latte:['latte parzialmente scremato',5,3.4,1.6],ric:['ricotta',4,9,10],uova:['uova',.5,13,10,55],polv:['proteine in polvere',8,78,6,30],parm:['parmigiano',0,33,28],feta:['feta',1,15,21],tofu:['tofu',2,13,8]});
 fd0('Pane e cereali',{riso:['riso',79,7,1],pasta:['pasta',72,12,1.5],pint:['pasta integrale',66,13,2.5],orzo:['orzo',73,10,1.5],cous:['couscous',72,13,1],pol:['farina per polenta',78,8,2],gno:['gnocchi',33,4,.5],pane:['pan carré',51,8.2,2.5,39],fette:['pan carré',51,8.2,2.5,39],pia:['piadina',50,8,7],corn:['corn flakes',82,7,1]});
-fd0('Dispensa',{oliv:['olive taggiasche',3,1.5,25],psec:['pomodori secchi sott\'olio',12,4,15],tonno:['tonno al naturale',0,25,1],ceci:['ceci cotti',20,8,2.5],fag:['fagioli cotti',14,8,.5],pis:['piselli surgelati',10,5.5,.4],pass:['passata di pomodoro',5,1.3,.2],pesto:['pesto',5,5,45],marm:['marmellata',60,.5,0],miele:['miele',80,0,0],succo:['succo di frutta',11,.3,0],noci:['noci',7,15,65],mand:['mandorle',9,21,50],ara:['burro d\'arachidi',12,25,50],olio:['olio extravergine',0,0,100]});
+fd0('Dispensa',{noc:['nocciolata',54,8.1,32],oliv:['olive taggiasche',3,1.5,25],psec:['pomodori secchi sott\'olio',12,4,15],tonno:['tonno al naturale',0,25,1],ceci:['ceci cotti',20,8,2.5],fag:['fagioli cotti',14,8,.5],pis:['piselli surgelati',10,5.5,.4],pass:['passata di pomodoro',5,1.3,.2],pesto:['pesto',5,5,45],marm:['marmellata',60,.5,0],miele:['miele',80,0,0],succo:['succo di frutta',11,.3,0],noci:['noci',7,15,65],mand:['mandorle',9,21,50],ara:['burro d\'arachidi',12,25,50],olio:['olio extravergine',0,0,100]});
 const PEZZI={polv:['misurino di proteine in polvere','misurini di proteine in polvere'],fette:['fetta di pan carré','fette di pan carré'],pane:['fetta di pan carré','fette di pan carré'],ban:['banana','banane'],mela:['mela','mele'],aran:['arancia','arance'],kiwi:['kiwi','kiwi'],uova:['uovo','uova']};
 const quant=(k,g)=>{const F=FD[k],n=F.u?Math.round(g/F.u):0;return n?[n+'',PEZZI[k][n>1?1:0]]:[Math.round(g)+(k==='latte'||k==='succo'?' ml':' g'),F.n]};
 /* mai nel menu, per scelta dell'utente: datteri, farro, avena, gallette, lenticchie, cozze, gamberi, salmone, sgombro, insalata, fiocchi di latte */
@@ -239,6 +239,8 @@ const quant=(k,g)=>{const F=FD[k],n=F.u?Math.round(g/F.u):0;return n?[n+'',PEZZI
 const PI=[],pi=(s,n,ck,cm,pk,p0,p1,sk,ex,t,st,x2)=>PI.push({s,n,ck,cm,pk,p0,p1,sk,ex,t,st,x2});
 /* colazione di sempre: pan carré con marmellata o miele. Gli altri piatti restano come alternative in "Cambia piatto" */
 for(const s of['B','BL']){pi(s,'Pane e marmellata','fette',6,'yog',0,0,'marm',[['yog',150]],4,['Pan carré, anche tostato.','Dividi la marmellata tra le fette.','Lo yogurt greco a parte.']);pi(s,'Pane e miele','fette',6,'yog',0,0,'miele',[['yog',150]],4,['Pan carré, anche tostato.','Dividi il miele tra le fette.','Lo yogurt greco a parte.'])}
+/* nocciolata: a colazione nei giorni normali, non prima di gare, test e uscite lunghe perché è grassa */
+pi('B','Pane e nocciolata','fette',6,'yog',0,0,'noc',[['yog',150]],4,['Pan carré, anche tostato.','Spalma la nocciolata: un cucchiaino abbondante per fetta.','Lo yogurt greco a parte.']);
 /* subito dopo l'allenamento, quando il pasto successivo è lontano: proteine in polvere e un frutto */
 pi('W','Proteine in polvere e banana','ban',120,'polv',30,30,'miele',[],2,['Un misurino da 30 g, sciolto in 250–300 ml di acqua.','La banana a parte, o frullata insieme.']);
 pi('W','Yogurt greco e banana','ban',120,'yog',200,250,'miele',[],2,['Taglia la banana nello yogurt.']);
@@ -274,6 +276,7 @@ pi('P','Riso al curry con pollo e carote','riso',170,'pollo',70,180,'pane',[['ca
 pi('M','Yogurt greco, pane, miele e mela','pane',80,'yog',120,250,'miele',[['mela',150],['miele',15]],3,['Yogurt con mela a cubetti, pane e miele a parte.']);
 pi('M','Yogurt, pane e marmellata con kiwi','pane',80,'yog',120,250,'marm',[['kiwi',160],['marm',20]],3,['Pane con la marmellata, yogurt e kiwi a parte.']);
 pi('M','Latte, corn flakes e banana','corn',80,'yog',50,200,'miele',[['latte',200],['ban',120]],3,['Corn flakes e banana nel latte, yogurt a parte.']);
+pi('M','Pane, nocciolata e banana','pane',120,'yog',100,200,'miele',[['noc',20],['ban',120]],3,['Spalma la nocciolata sul pan carré.','Banana e yogurt a parte.']);
 pi('M','Pane, burro d\'arachidi e banana','pane',120,'yog',100,200,'miele',[['ara',15],['ban',120]],4,['Spalma il burro d\'arachidi sul pane, banana a fette sopra.','Yogurt a parte.']);
 pi('M','Yogurt, corn flakes e frutti di bosco','corn',60,'yog',150,250,'miele',[['bosco',100]],3,['Mescola yogurt e frutti di bosco, corn flakes alla fine così restano croccanti.']);
 pi('M','Pane, ricotta e miele','pane',120,'ric',60,140,'miele',[['miele',15]],3,['Tosta il pane, spalma la ricotta e finisci con il miele.']);
@@ -321,7 +324,7 @@ const lim=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* quantità di un piatto per arrivare a c, p, f */
 const panino=(D,c,p)=>{const fr=FD[D.sk],w=fr.u,cf=fr.v[0]*w/100;let best;for(let n=1;n<=D.cm;n++)for(const z of[0,1]){const e=Math.abs(c-n*20-z*cf);if(!best||e<best[0]-1)best=[e,n,z]}
  const[,n,z]=best,I=[['fette',n*39]],tot=j=>I.reduce((s,[k,g])=>s+FD[k].v[j]*g/100,0);I.push(...D.ex.map(x=>[...x]));if(z)I.push([D.sk,w]);I.splice(1,0,[D.pk,(u=>Math.round(lim((p-tot(1))/FD[D.pk].v[1]*100,D.p0,D.p1)/u)*u)(FD[D.pk].u||10)]);return{D,c:tot(0),p:tot(1),f:tot(2),I}};
-const pane=(D,c)=>{const m=D.sk==='marm',mx=m?50:40,d=FD[D.sk].v[0]/100,c0=c-D.ex.reduce((z,[k,g])=>z+FD[k].v[0]*g/100,0),n=lim(Math.round((c0-mx*d)/20),2,D.cm),b=c0-n*20-mx*d>14?26.4:0,q=lim(Math.round((c0-n*20-b)/d/5)*5,15,mx),I=[['fette',n*39],[D.sk,q],...D.ex.map(x=>[...x])];if(b)I.push(['ban',120]);
+const pane=(D,c)=>{const mx={marm:50,miele:40,noc:30}[D.sk],d=FD[D.sk].v[0]/100,c0=c-D.ex.reduce((z,[k,g])=>z+FD[k].v[0]*g/100,0),n=lim(Math[D.sk==='noc'?'floor':'round']((c0-mx*d)/20),2,D.cm),b=c0-n*20-mx*d>14?26.4:0,q=lim(Math.round((c0-n*20-b)/d/5)*5,D.sk==='noc'?20:15,mx),I=[['fette',n*39],[D.sk,q],...D.ex.map(x=>[...x])];if(b)I.push(['ban',120]);
  const tot=j=>I.reduce((s,[k,g])=>s+FD[k].v[j]*g/100,0);return{D,c:tot(0),p:tot(1),f:tot(2),I}};
 const dish=(D,c,p,f)=>{if(D.ck==='fette')return D.p1?panino(D,c,p):pane(D,c);const I=D.ex.map(x=>[...x]),tot=j=>I.reduce((a,[k,g])=>a+FD[k].v[j]*g/100,0),add=(k,g)=>{if(g<=0)return;const l=I.find(x=>x[0]===k);l?l[1]+=g:I.push([k,g])},
  rd=(k,g)=>{const u=FD[k].u;return u?Math.round(g/u)*u:g>=250?Math.round(g/25)*25:g<30?Math.round(g/5)*5:Math.round(g/10)*10},V=k=>FD[k].v,snack='SMN'.includes(D.s);
@@ -359,7 +362,7 @@ const ZUCCA=70,conZ=D=>D.ex.some(x=>x[0]==='zucca');
 const adatti=(r,base,n)=>PI.filter(D=>D.s===r[0]&&!(n>=ZUCCA&&conZ(D))&&(!base||D.ck==='fette'||!(r[1]==='Colazione'||base===1&&r[1]==='Spuntino'))&&(r[1]!=='Cena'||r[2]<1245||D.t<=20)&&(r[1]!=='Pranzo'||D.t<=25));
 /* frequenze del menu: gruppo, volte al massimo in 7 giorni, giorni minimi tra una volta e l'altra, quanto è preferito */
 const ha=(D,...l)=>D.ex.some(x=>l.includes(x[0])),pasto=D=>'PCL'.includes(D.s),pata=D=>/^[pb]at$/.test(D.ck),
- FREQ=[[D=>['bres','taf','paf'].includes(D.pk),3,2,25],[D=>pasto(D)&&D.pk==='uova'&&D.s!=='C',1,2,30],[D=>D.s==='C'&&D.pk==='uova',2,2,30],[D=>/^Frittata/.test(D.n),1,5,15],
+ noce=D=>D.sk==='noc'||ha(D,'noc'),FREQ=[[noce,3,2,22],[D=>D.sk==='noc',2,3,0],[D=>['bres','taf','paf'].includes(D.pk),3,2,25],[D=>pasto(D)&&D.pk==='uova'&&D.s!=='C',1,2,30],[D=>D.s==='C'&&D.pk==='uova',2,2,30],[D=>/^Frittata/.test(D.n),1,5,15],
  [D=>pata(D)&&D.s!=='C',2,2,18],[D=>pata(D)&&D.s==='C',3,2,22],[D=>D.ck==='bat',1,5,15],[pata,5,1,0],[D=>D.s==='C'&&D.ck==='pane',2,2,0],[conZ,2,2,22],[D=>ha(D,'ceci','fag','lent'),2,2,35],[D=>['merl','bran'].includes(D.pk),3,2,25]];
 let GIRO=null;const giro=()=>{if(GIRO)return GIRO;const nr=noRun,G0={},last={},visti=FREQ.map(()=>[]);noRun=false;const ore=PR.ore;PR.ore={};
  for(let n=0;n<126;n++){const w=Math.floor(n/7)+1,g=n%7,x=conte(w,g);if(!x)continue;const R=pasti(orari(w,g,x.L),x),B=bers(x,R),today=[];let fette=0;
@@ -405,7 +408,7 @@ const cambia=(i,mai)=>{const n0=Math.round((T-dt(1,0))/864e5),n=lim(cd??n0,0,125
 /* pasti fuori casa: giorni fissi scelti dall'utente (PR.fu) ed eccezioni per un solo giorno (PR.f1). Restano solo sul dispositivo. */
 const fuori=(w,g,k)=>PR.f1[chiave(w,g,k)]??PR.fu.includes(g+k);
 /* spesa del mese (si conserva o si congela) e freschi */
-const FETTE=14,GR=1000,CONF={pane:550,oliv:180,psec:180,polv:GR,pasta:500,pint:500,riso:GR,orzo:500,cous:500,pol:500,corn:375,tonno:80,ceci:240,fag:240,pass:700,pesto:190,marm:350,miele:500,succo:GR,noci:150,mand:200,ara:350,olio:750,latte:GR,parm:200,feta:200,gno:500},
+const FETTE=14,GR=1000,CONF={pane:550,noc:325,oliv:180,psec:180,polv:GR,pasta:500,pint:500,riso:GR,orzo:500,cous:500,pol:500,corn:375,tonno:80,ceci:240,fag:240,pass:700,pesto:190,marm:350,miele:500,succo:GR,noci:150,mand:200,ara:350,olio:750,latte:GR,parm:200,feta:200,gno:500},
  GEL=['pollo','tac','manzo','lonza','merl','bran','pis','bosco','spi','bro'],FRI=['parm','feta','gno'],
  REPM=['Dispensa','Congelatore','Frigo, dura a lungo','Per allenarti'],REPF=['Frutta e verdura','Carne e pesce','Latticini e uova','Pane e cereali'],
  doveM=k=>GEL.includes(k)?REPM[1]:FRI.includes(k)?REPM[2]:CONF[k]?REPM[0]:null,liq=k=>'latte succo olio pass'.split(' ').includes(k),
@@ -537,7 +540,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tp){const i
 const load=async()=>{const r=await fetch('piano.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const p=await r.json(),an=await fetch('analisi.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'}).then(q=>q.ok?q.json():AN).catch(()=>AN);if(JSON.stringify([p,an])===JSON.stringify([P,AN]))return;AN=an;if(wait){wait=0;clearInterval(tm)}P=p;W=P.settimane;GIRO=null;T=now();go(view||location.hash.slice(1),!!view)};
 load().catch(()=>{$('m').innerHTML='<h1>Il piano non si è caricato</h1><p class="sub">Controlla la connessione e ricarica la pagina.</p>'});
 /* La pagina si aggiorna da sola: a ogni modifica di index.html cambia VER, e l'app aperta passa alla versione nuova. */
-const VER='20270102115500',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
+const VER='20270102120500',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
 fresh().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dl').open){if(view==='cibo')go('cibo',true);load().catch(()=>{});fresh().catch(()=>{})}});
 }</script></body></html>
