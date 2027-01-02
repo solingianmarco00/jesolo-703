@@ -195,7 +195,8 @@ const KI='<svg class="ky" viewBox="0 0 24 24" role="img" aria-label="Seduta chia
 const rowOf=(o,w)=>o.sport==='x'&&o.emoji?`<div class="row"><span>${esc(o.emoji)}</span><b>${esc(o.titolo)}</b><span></span><small class="${o.stato==='fatta'?'su':''}">${o.stato==='fatta'?CK+esc(o.reale||'Fatta'):esc(o.dettagli||'')}</small></div>`:o.sport==='x'?`<div class="row rest"><span>🛌</span><span>${esc(o.titolo)}</span></div>`:`<button class="row" data-s="${o.id}"><span>${E[o.sport]}</span><b>${stella(o)}${esc(o.titolo)}${segnoK(o)}</b><span class="num">${o.min&&o.sport!=='g'?hm(o.min):''}</span><small class="${did(o)?liv(o):''}">${did(o)?CK.replace('Fatta',cap(o.stato))+esc(rip(o)):esc(o.stato?cap(o.stato)+(o.reale?': '+o.reale:''):brief(o))}</small></button>`;
 /* Cibo: il fabbisogno del giorno segue le sedute. Base = giornata senza sport, lavoro da casa. */
 /* base: basale Mifflin circa 1.730 kcal x 1,3 (lavoro da casa, 5-6.000 passi) */
-const FOOD={base:2250,pro:130,fat:80,maxC:730},HOURC=[0,40,40,40,45,50,50,55,60,60,60,65,70,70,70,75,75,60,60];
+/* meno: partenza prudente scelta dall'utente, solo nei giorni facili e di riposo; minFat: grassi in quei giorni */
+const FOOD={base:2250,meno:150,minFat:70,pro:130,fat:80,maxC:730},HOURC=[0,40,40,40,45,50,50,55,60,60,60,65,70,70,70,75,75,60,60];
 const wat=o=>(o.passi||[]).flatMap(x=>{const r=x.match(/^(?:(\d+) × )?(\d+) min.*? a (\d+) W(?:.*?, (\d+) min a (\d+) W in mezzo)?/);return r?[[(r[1]||1)*r[2],+r[3]],...(r[4]?[[(r[1]-1)*r[4],+r[5]]]:[])]:[]}),
  burn=o=>{if(o.kcal)return o.kcal;if(o.sport==='b'){const l=wat(o),m=l.reduce((a,x)=>a+x[0],0);return m?l.reduce((a,x)=>a+x[0]*x[1],0)/m*o.min*.06:o.min*8.5}return o.min*({r:12,s:9,g:5.5}[o.sport]||0)},
  isTest=o=>/test|mezza/i.test(o.titolo),hard=o=>isTest(o)||/soglia|ritmo medio|ripetute|passo gara|Prova generale/i.test(o.titolo),
@@ -203,7 +204,8 @@ const wat=o=>(o.passi||[]).flatMap(x=>{const r=x.match(/^(?:(\d+) × )?(\d+) min
 /* giorni di carico: i due prima della gara e la vigilia della mezza */
 const carico=(w,g)=>w===18&&(g===3||g===4)||dayOf(w,g+1).some(o=>/mezza/i.test(o.titolo));
 const macro=(w,g)=>{const L=dayOf(w,g);if(L.some(o=>o.sport==='R'))return null;const tom=dayOf(w,g+1),big=tom.filter(o=>'br'.includes(o.sport)).reduce((a,o)=>a+o.min,0)>=150||tom.some(o=>/mezza/i.test(o.titolo));
- let k=FOOD.base+L.reduce((a,o)=>a+burn(o),0),p=FOOD.pro+(L.some(o=>o.sport==='g'||o.min>=150)?10:0),f=FOOD.fat,c=(k-4*p-9*f)/4+(big?70:0);
+ const pieno=big||L.some(o=>o.kcal||hard(o)||(o.sport!=='g'&&o.min>=75));
+ let k=FOOD.base-(pieno?0:FOOD.meno)+L.reduce((a,o)=>a+burn(o),0),p=FOOD.pro+(L.some(o=>o.sport==='g'||o.min>=150)?10:0),f=pieno?FOOD.fat:FOOD.minFat,c=(k-4*p-9*f)/4+(big?70:0);
  if(carico(w,g)){c=585;f=60}else if(c>FOOD.maxC){f=Math.min(120,f+(c-FOOD.maxC)*4/9);c=FOOD.maxC}
  const r=x=>Math.round(x/5)*5;c=r(c);p=r(p);f=r(f);return{c,p,f,k:Math.round((4*c+4*p+9*f)/50)*50,big}};
 const mix=t=>{let b=[1e9];for(let y=t>=80?1:0;y<=Math.ceil(t/70);y++)for(let x=0;x<=16;x++){const e=Math.abs(x*30+y*40-t)+(x>y*3+3?4:0);if(e<b[0])b=[e,x,y]}return[b[1]?b[1]+(b[1]>1?' misurini':' misurino')+' di Isocarb':'',b[2]?b[2]+' gel':''].filter(Boolean).join(' e ')};
@@ -517,7 +519,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tp){const i
 const load=async()=>{const r=await fetch('piano.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const p=await r.json(),an=await fetch('analisi.json'+(location.hostname.endsWith('github.io')?'?t='+Date.now():''),{cache:'no-store'}).then(q=>q.ok?q.json():AN).catch(()=>AN);if(JSON.stringify([p,an])===JSON.stringify([P,AN]))return;AN=an;if(wait){wait=0;clearInterval(tm)}P=p;W=P.settimane;GIRO=null;T=now();go(view||location.hash.slice(1),!!view)};
 load().catch(()=>{$('m').innerHTML='<h1>Il piano non si è caricato</h1><p class="sub">Controlla la connessione e ricarica la pagina.</p>'});
 /* La pagina si aggiorna da sola: a ogni modifica di index.html cambia VER, e l'app aperta passa alla versione nuova. */
-const VER='20270102084500',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
+const VER='20270102085000',fresh=async()=>{if(!location.hostname.endsWith('github.io')&&!window.__prova)return;const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=((await r.text()).match(/const VER='(\d+)'/)||[])[1];if(n&&n>VER&&!$('dl').open&&new URLSearchParams(location.search).get('v')!==n)location.replace('./?v='+n+'#'+(view||location.hash.slice(1)))};
 fresh().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dl').open){if(view==='cibo')go('cibo',true);load().catch(()=>{});fresh().catch(()=>{})}});
 }</script></body></html>
